@@ -86,16 +86,11 @@ tile_set = ExtResource("3_vklf7")
 [node name="UILayer" type="CanvasLayer" parent="."]
 layer = 100
 
-[node name="UIHealthBar" parent="UILayer" instance=ExtResource("4_mukgi")]
-offset_left = 32.0
-offset_top = 40.0
-offset_right = 381.0
-offset_bottom = 113.0
-
 [node name="Player" parent="." instance=ExtResource("4_idksr")]
 position = Vector2(768, 512)
 
 [node name="RoomA" parent="." instance=ExtResource("5_d5k6w")]
+position = Vector2(0, -2)
 
 [node name="WeaponPickup" parent="RoomA" instance=ExtResource("6_w1fjs")]
 position = Vector2(1023.56, 385.173)
@@ -114,4 +109,10 @@ position = Vector2(1792, -2048)
 
 [node name="BackgroundBlueSky" parent="." instance=ExtResource("11_7e8yr")]
 
-[connection signal="health_changed" from="Player" to="UILayer/UIHealthBar" method="set_health"]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UIHealthBar" parent="CanvasLayer" instance=ExtResource("4_mukgi")]
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 378.0
+offset_bottom = 132.725
